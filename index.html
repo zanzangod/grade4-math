@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFB703" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="小獅數學" />
+  <link rel="manifest" href="manifest.json" />
+  <title>小獅數學探險島｜國小四年級數學互動學習網</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 頂部導覽列 -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="btn-home" class="brand-btn" title="回到探險地圖">
+          <span class="brand-logo" aria-hidden="true">🦁</span>
+          <div class="brand-text">
+            <span class="brand-title">小獅數學探險島</span>
+            <span class="brand-sub">翰林小四（四上・四下）互動教室</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="topbar-center" id="topbar-breadcrumb">
+        <span class="crumb-pill">🗺️ 單元探險地圖</span>
+      </div>
+
+      <div class="topbar-right">
+        <div class="stat-pill" title="已獲得星星數">
+          <span class="stat-icon">⭐</span>
+          <span id="total-stars">0</span>
+        </div>
+        <button id="btn-scratchpad" class="icon-btn" title="開啟手寫計算白板">
+          ✏️ <span>計算紙</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" title="切換音效">
+          🔊 <span>音效開</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主要內容區 -->
+    <main id="main-content" class="main-content">
+      <!-- 由 app.js 動態渲染首頁 / 單元學習頁 / 段考挑戰頁 -->
+    </main>
+
+    <!-- 漂浮手寫計算紙 (老師與學生共用的塗鴉白板) -->
+    <aside id="scratchpad-drawer" class="scratchpad-drawer hidden" aria-label="手寫計算紙">
+      <div class="scratchpad-header">
+        <div class="scratchpad-title">✏️ 手寫計算紙（直式草稿區）</div>
+        <div class="scratchpad-tools">
+          <button class="sp-color active" data-color="#1E293B" style="background:#1E293B" title="深色筆"></button>
+          <button class="sp-color" data-color="#E76F51" style="background:#E76F51" title="橘紅筆"></button>
+          <button class="sp-color" data-color="#219EBC" style="background:#219EBC" title="藍筆"></button>
+          <button class="sp-color" data-color="#2A9D8F" style="background:#2A9D8F" title="綠筆"></button>
+          <button id="sp-eraser" class="sp-btn" title="橡皮擦">🧽 橡皮擦</button>
+          <button id="sp-clear" class="sp-btn" title="全部清除">🗑️ 清空</button>
+          <button id="sp-close" class="sp-btn sp-close" title="關閉計算紙">✕</button>
+        </div>
+      </div>
+      <div class="scratchpad-body">
+        <canvas id="scratchpad-canvas"></canvas>
+      </div>
+    </aside>
+
+    <!-- 手機版專屬底部導覽列 -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="手機快速導覽">
+      <button class="mb-nav-btn active" data-mb="home">
+        <span class="mb-ico">🏠</span>
+        <span>首頁</span>
+      </button>
+      <button class="mb-nav-btn" data-mb="4a">
+        <span class="mb-ico">📘</span>
+        <span>四上</span>
+      </button>
+      <button class="mb-nav-btn" data-mb="4b">
+        <span class="mb-ico">📙</span>
+        <span>四下</span>
+      </button>
+      <button class="mb-nav-btn" data-mb="exam">
+        <span class="mb-ico">🏆</span>
+        <span>段考</span>
+      </button>
+      <button class="mb-nav-btn" data-mb="pad">
+        <span class="mb-ico">✏️</span>
+        <span>計算紙</span>
+      </button>
+    </nav>
+
+    <!-- 彩紙慶祝畫布 -->
+    <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+  </div>
+
+  <!-- 核心工具與資料 -->
+  <script src="js/core.js"></script>
+  <!-- 四上單元模組 1~10 與題型總覽 -->
+  <script src="js/units-1-5.js"></script>
+  <script src="js/units-6-10.js"></script>
+  <script src="js/guides-4a.js"></script>
+  <!-- 四下單元模組 1~10 -->
+  <script src="js/units-4b-1-5.js"></script>
+  <script src="js/units-4b-6-10.js"></script>
+  <!-- 主應用程式 -->
+  <script src="js/app.js"></script>
+</body>
+</html>

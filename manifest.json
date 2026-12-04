@@ -1,0 +1,17 @@
+{
+  "name": "小獅數學探險島｜小四數學互動學習網",
+  "short_name": "小獅數學",
+  "description": "國小四年級上、下學期（翰林版）互動數學實驗室、題型總覽與無限闖關題庫",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFDF7",
+  "theme_color": "#FFB703",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%23FFB703'/%3E%3Ctext x='64' y='88' font-size='72' text-anchor='middle'%3E%F0%9F%A6%81%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
